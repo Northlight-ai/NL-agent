@@ -25,26 +25,26 @@ Think of it as a self-hosted, privacy-first alternative to [OpenClaw](https://op
 ### Option A: One command
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/YOUR-USERNAME/claude-agent/main/install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/Northlight-ai/NL-agent/main/install.sh | bash
 ```
 
 ### Option B: Download and run
 
 ```bash
 # Download the installer
-curl -fsSL -o install-claude-agent.sh https://raw.githubusercontent.com/YOUR-USERNAME/claude-agent/main/install.sh
+curl -fsSL -o install.sh https://raw.githubusercontent.com/Northlight-ai/NL-agent/main/install.sh
 
 # Review it first if you want (always a good idea)
-less install-claude-agent.sh
+less install.sh
 
 # Run it
-bash install-claude-agent.sh
+bash install.sh
 ```
 
 ### Option C: Clone the repo
 
 ```bash
-git clone https://github.com/YOUR-USERNAME/claude-agent.git
+git clone https://github.com/Northlight-ai/NL-agent.git
 cd claude-agent
 bash install.sh
 ```
