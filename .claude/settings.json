@@ -1,11 +1,5 @@
 {
   "hooks": {
-    "SessionStart": [
-      {
-        "type": "command",
-        "command": "echo 'Session started at '$(date) >> _agent/session-log.md"
-      }
-    ],
     "PreToolUse": [
       {
         "matcher": "Bash",
