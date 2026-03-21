@@ -11,12 +11,6 @@
 
 set -e
 
-# When piped from curl, stdin is the script — reconnect to the terminal
-# so interactive prompts work. Without this, `read` gets empty input and exits.
-if [[ ! -t 0 ]]; then
-  exec < /dev/tty
-fi
-
 # Colors
 RED='\033[0;31m'
 GREEN='\033[0;32m'
@@ -60,10 +54,10 @@ ask() {
   local default="$2"
   local var_name="$3"
   if [[ -n "$default" ]]; then
-    read -rp "  $prompt [$default]: " value
+    read -rp "  $prompt [$default]: " value < /dev/tty
     eval "$var_name=\"${value:-$default}\""
   else
-    read -rp "  $prompt: " value
+    read -rp "  $prompt: " value < /dev/tty
     eval "$var_name=\"$value\""
   fi
 }
@@ -73,7 +67,7 @@ ask_yn() {
   local default="$2"
   local var_name="$3"
   while true; do
-    read -rp "  $prompt [$default]: " value
+    read -rp "  $prompt [$default]: " value < /dev/tty
     value="${value:-$default}"
     case "$value" in
       [yY]|[yY][eE][sS]) eval "$var_name=true"; return ;;
@@ -233,7 +227,7 @@ gather_info() {
   echo "    1) opus   — Most capable, 1M context (requires Max plan)"
   echo "    2) sonnet — Balanced speed and quality"
   echo "    3) haiku  — Fastest, cheapest"
-  read -rp "  Choose [1]: " model_choice
+  read -rp "  Choose [1]: " model_choice < /dev/tty
   case "${model_choice:-1}" in
     1) CLAUDE_MODEL="opus" ;;
     2) CLAUDE_MODEL="sonnet" ;;
@@ -246,7 +240,7 @@ gather_info() {
   echo "    1) Telegram  (recommended)"
   echo "    2) Discord"
   echo "    3) None (terminal only for now)"
-  read -rp "  Choose [1]: " channel_choice
+  read -rp "  Choose [1]: " channel_choice < /dev/tty
   case "${channel_choice:-1}" in
     1) CLAUDE_CHANNEL="plugin:telegram@claude-plugins-official"; CHANNEL_NAME="Telegram" ;;
     2) CLAUDE_CHANNEL="plugin:discord@claude-plugins-official"; CHANNEL_NAME="Discord" ;;
