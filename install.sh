@@ -86,10 +86,29 @@ preflight() {
 
   # Claude Code
   if command -v claude &> /dev/null; then
-    local cc_version=$(claude --version 2>/dev/null || echo "unknown")
-    print_ok "Claude Code installed ($cc_version)"
+    local cc_version=$(claude --version 2>/dev/null | head -1 | grep -oE '[0-9]+\.[0-9]+\.[0-9]+' || echo "0.0.0")
+    local cc_major=$(echo "$cc_version" | cut -d. -f1)
+    local cc_minor=$(echo "$cc_version" | cut -d. -f2)
+    local cc_patch=$(echo "$cc_version" | cut -d. -f3)
+    # Need 2.1.80+ for --channels support
+    if [[ "$cc_major" -lt 2 ]] || [[ "$cc_major" -eq 2 && "$cc_minor" -lt 1 ]] || [[ "$cc_major" -eq 2 && "$cc_minor" -eq 1 && "$cc_patch" -lt 80 ]]; then
+      print_warn "Claude Code v${cc_version} found but v2.1.80+ required for Telegram/Discord."
+      echo ""
+      ask_yn "Auto-update Claude Code now?" "y" UPDATE_CC
+      if [[ "$UPDATE_CC" == "true" ]]; then
+        echo "  Updating Claude Code..."
+        claude update 2>/dev/null || npm install -g @anthropic-ai/claude-code@latest 2>/dev/null
+        local new_version=$(claude --version 2>/dev/null | head -1 | grep -oE '[0-9]+\.[0-9]+\.[0-9]+' || echo "unknown")
+        print_ok "Claude Code updated to v${new_version}"
+      else
+        print_warn "Continuing with v${cc_version} — channels may not work."
+      fi
+    else
+      print_ok "Claude Code v${cc_version}"
+    fi
   else
-    print_err "Claude Code not found. Install: npm install -g @anthropic-ai/claude-code"
+    print_err "Claude Code not found."
+    echo -e "       Install: ${CYAN}curl -fsSL https://claude.ai/install.sh | sh${NC}"
     missing=1
   fi
 
@@ -704,11 +723,12 @@ else
   FILE_PATH=$(echo "$INPUT" | grep -o '"file_path":"[^"]*"' | head -1 | sed 's/"file_path":"//;s/"$//')
 fi
 ABS_PATH=$(cd "$(dirname "$FILE_PATH")" 2>/dev/null && pwd)/$(basename "$FILE_PATH") 2>/dev/null
-if [[ "$ABS_PATH" != "$VAULT_PATH"* ]]; then
-  echo "BLOCKED: Write outside vault boundary: $FILE_PATH" >&2
-  exit 2
+# Allow writes inside the vault and inside ~/.claude/ (plugin config)
+if [[ "$ABS_PATH" == "$VAULT_PATH"* ]] || [[ "$ABS_PATH" == "$HOME/.claude"* ]]; then
+  exit 0
 fi
-exit 0
+echo "BLOCKED: Write outside vault boundary: $FILE_PATH" >&2
+exit 2
 HOOKEOF
   chmod +x "$VAULT_PATH/.claude/hooks/guard-vault-boundary.sh"
   print_ok "Hooks: validate-bash, guard-vault-boundary"
@@ -717,12 +737,6 @@ HOOKEOF
   cat > "$VAULT_PATH/.claude/settings.json" << 'EOF'
 {
   "hooks": {
-    "SessionStart": [
-      {
-        "type": "command",
-        "command": "echo 'Session started at '$(date) >> _agent/session-log.md"
-      }
-    ],
     "PreToolUse": [
       {
         "matcher": "Bash",
@@ -997,12 +1011,17 @@ print_done() {
       echo "  2. Name your bot and copy the token"
       echo "  3. Start the agent: ~/start-agent.sh"
       echo "  4. Attach: tmux attach -t claude-agent"
-      echo "  5. In Claude Code, run:"
+      echo "  5. In Claude Code (at the > prompt), run:"
       echo "       /plugin marketplace add anthropics/claude-plugins-official"
       echo "       /plugin install telegram@claude-plugins-official"
       echo "     Paste your bot token when prompted."
-      echo "  6. DM your bot on Telegram — enter the pairing code in Claude Code"
-      echo "  7. Done! Message your bot anytime."
+      echo "  6. DM your bot on Telegram — it replies with a pairing code"
+      echo "  7. In Claude Code, type: /telegram:access pair CODE"
+      echo "     (replace CODE with the code from Telegram)"
+      echo "  8. Done! Message your bot anytime."
+      echo ""
+      echo -e "  ${YELLOW}Note:${NC} The token is stored at ~/.claude/channels/telegram/.env"
+      echo "  To rotate: BotFather → /revoke → update that file → restart"
     elif [[ "$CHANNEL_NAME" == "Discord" ]]; then
       echo "  1. Go to Discord Developer Portal → New Application → Bot"
       echo "  2. Enable Message Content Intent, copy the token"
