@@ -3,3 +3,6 @@
 .obsidian/cache
 .claude/memory/
 MEMORY.md
+dashboard/node_modules/
+dashboard/.next/
+dashboard/.env.local
