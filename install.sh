@@ -11,6 +11,12 @@
 
 set -e
 
+# When piped from curl, stdin is the script — reconnect to the terminal
+# so interactive prompts work. Without this, `read` gets empty input and exits.
+if [[ ! -t 0 ]]; then
+  exec < /dev/tty
+fi
+
 # Colors
 RED='\033[0;31m'
 GREEN='\033[0;32m'
