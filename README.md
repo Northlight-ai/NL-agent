@@ -25,26 +25,26 @@ Think of it as a self-hosted, privacy-first alternative to [OpenClaw](https://op
 ### Option A: One command
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/Northlight-ai/NL-agent/main/install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/YOUR-USERNAME/claude-agent/main/install.sh | bash
 ```
 
 ### Option B: Download and run
 
 ```bash
 # Download the installer
-curl -fsSL -o install.sh https://raw.githubusercontent.com/Northlight-ai/NL-agent/main/install.sh
+curl -fsSL -o install-claude-agent.sh https://raw.githubusercontent.com/YOUR-USERNAME/claude-agent/main/install.sh
 
 # Review it first if you want (always a good idea)
-less install.sh
+less install-claude-agent.sh
 
 # Run it
-bash install.sh
+bash install-claude-agent.sh
 ```
 
 ### Option C: Clone the repo
 
 ```bash
-git clone https://github.com/Northlight-ai/NL-agent.git
+git clone https://github.com/YOUR-USERNAME/claude-agent.git
 cd claude-agent
 bash install.sh
 ```
@@ -61,20 +61,32 @@ The installer will:
 ## After installation
 
 ```bash
-# Start the agent
-~/start-agent.sh
+# Open the control panel (easiest way to manage everything)
+~/agent.sh
 
-# Check status
-~/agent-status.sh
-
-# Stop the agent
-~/stop-agent.sh
-
-# See what it's doing
-tmux attach -t claude-agent
+# Or use individual commands:
+~/start-agent.sh        # Start the agent
+~/stop-agent.sh         # Stop the agent
+~/agent-status.sh       # Check status
+tmux attach -t claude-agent   # See what it's doing
 ```
 
 Then message your Telegram bot from your phone. That's it.
+
+## Control Panel
+
+Run `~/agent.sh` to open an interactive dashboard where you can:
+
+- Start, stop, restart the agent
+- Change model (opus/sonnet/haiku)
+- Switch channels (Telegram/Discord/both/none)
+- Toggle permission mode
+- Rotate your Telegram bot token
+- View activity logs, outbox, and errors
+- List installed agents and skills
+- Add tasks to the inbox
+- Edit config files
+- Open the vault in Finder or Obsidian
 
 ## Customize
 

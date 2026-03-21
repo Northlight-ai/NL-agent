@@ -881,6 +881,7 @@ tmux kill-session -t claude-agent 2>/dev/null
 # Remove scripts
 rm -f "\$HOME/start-agent.sh" "\$HOME/stop-agent.sh" "\$HOME/agent-status.sh"
 rm -f "\$HOME/agent-cron.sh" "\$HOME/.claude-agent.env" "\$HOME/uninstall-agent.sh"
+rm -f "\$HOME/agent.sh"
 # Remove cron entries
 crontab -l 2>/dev/null | grep -v "claude-agent" | crontab -
 # Remove auto-start
@@ -898,6 +899,33 @@ echo ""
 UNINSTEOF
   chmod +x "$HOME/uninstall-agent.sh"
   print_ok "~/uninstall-agent.sh"
+
+  # ---- Control panel script ----
+  # Try to download from repo, fall back to a simple wrapper
+  if curl -fsSL "https://raw.githubusercontent.com/Northlight-ai/NL-agent/main/agent.sh" -o "$HOME/agent.sh" 2>/dev/null; then
+    chmod +x "$HOME/agent.sh"
+    print_ok "~/agent.sh (control panel)"
+  else
+    # Minimal fallback if download fails
+    cat > "$HOME/agent.sh" << 'CPEOF'
+#!/bin/bash
+export PATH="/opt/homebrew/bin:/usr/local/bin:$PATH"
+source "$HOME/.claude-agent.env"
+echo ""
+echo "  Claude Agent — Quick Commands"
+echo "  ─────────────────────────────"
+echo "  ~/start-agent.sh    Start"
+echo "  ~/stop-agent.sh     Stop"
+echo "  ~/agent-status.sh   Status"
+echo "  tmux attach -t $CLAUDE_SESSION_NAME   Attach"
+echo ""
+echo "  For the full control panel, download agent.sh from:"
+echo "  https://github.com/Northlight-ai/NL-agent"
+echo ""
+CPEOF
+    chmod +x "$HOME/agent.sh"
+    print_ok "~/agent.sh (basic — full version at github.com/Northlight-ai/NL-agent)"
+  fi
 
   # ---- Cron setup ----
   # Add cron entries (check if they already exist first)
@@ -996,10 +1024,11 @@ print_done() {
   echo "  Your vault is at: $VAULT_PATH"
   echo ""
   echo -e "  ${BOLD}Quick commands:${NC}"
-  echo "    ~/start-agent.sh       Start the agent"
-  echo "    ~/stop-agent.sh        Stop the agent"
-  echo "    ~/agent-status.sh      Check if it's running"
-  echo "    ~/uninstall-agent.sh   Remove everything (keeps vault)"
+  echo "    ~/agent.sh              Control panel (start/stop/settings)"
+  echo "    ~/start-agent.sh        Start the agent"
+  echo "    ~/stop-agent.sh         Stop the agent"
+  echo "    ~/agent-status.sh       Check if it's running"
+  echo "    ~/uninstall-agent.sh    Remove everything (keeps vault)"
   echo "    tmux attach -t claude-agent   See what it's doing"
   echo ""
 
