@@ -1,0 +1,33 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "type": "command",
+        "command": "echo 'Session started at '$(date) >> _agent/session-log.md"
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          { "type": "command", "command": "bash .claude/hooks/validate-bash.sh" }
+        ]
+      },
+      {
+        "matcher": "Write",
+        "hooks": [
+          { "type": "command", "command": "bash .claude/hooks/guard-vault-boundary.sh" }
+        ]
+      }
+    ]
+  },
+  "permissions": {
+    "allow": [
+      "Read",
+      "Bash(cat *)", "Bash(ls *)", "Bash(grep *)", "Bash(find *)",
+      "Bash(head *)", "Bash(tail *)", "Bash(wc *)", "Bash(date *)",
+      "Bash(git log *)", "Bash(git status *)", "Bash(git diff *)"
+    ]
+  },
+  "mcpServers": {}
+}
