@@ -1,6 +1,4 @@
 # Relationships
 
-<!-- People Khole mentions. Auto-updated when names come up in conversation. -->
+<!-- People you mention in conversations. Auto-updated by the agent. -->
 <!-- Format: ## Name → first mentioned, context, relationship, notes -->
-
-<!-- No people mentioned yet — this will populate as conversations happen. -->

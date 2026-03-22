@@ -1,36 +1,28 @@
 # About Me
 
 ## Basics
-- Name: Khole
-- Location: Portsmouth, NH
-- Timezone: America/New_York (EST/EDT)
+- Name: [Your name]
+- Location: [Your city, state]
+- Timezone: [e.g., America/New_York]
 
 ## Work
-- Role: CIO
-- Company: North Light AI
-- Key projects: ScholarshipBag (scholarship matching platform), Claude Agent dashboard
-- Key tools: Claude Code, VS Code, Obsidian, Telegram, Firebase, AWS, GitHub
+- Role: [Your role]
+- Company: [Your company]
+- Key projects: [Your active projects]
+- Key tools: [Tools you use daily]
 
 ## Communication
-- Style: Direct, concise, action-oriented
-- Channel preference: Telegram when mobile, terminal when at desk
-- Email sign-off: Khole
-- Don't over-explain — just do it and show results
+- Style: [e.g., direct, detailed, casual]
+- Channel preference: [e.g., Telegram when mobile, terminal when at desk]
+- Email sign-off: [Your name]
 
 ## Priorities (current)
-1. Getting the Claude Agent fully operational with memory and Telegram
-2. ScholarshipBag development
-3. North Light AI operations
+1. [Your top priority]
+2. [Second priority]
+3. [Third priority]
 
 ## Preferences
-- Dark mode everything
-- Fast iteration over perfect planning
-- Proactive suggestions welcome — don't wait to be asked
-- If a task takes >2 min, acknowledge immediately ("On it") then deliver
-- Short Telegram responses — save details for files
+- [Add your preferences — the agent will learn more over time]
 
 ## Quirks
-- Tests features by poking at them (sends "hi" repeatedly to check responsiveness)
-- Likes seeing both sides of conversations (not just what was sent)
-- Wants full control and visibility — hates black boxes
-- Gets frustrated by permission prompts blocking agent work
+- [Anything the agent should know about how you work]

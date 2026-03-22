@@ -1,27 +1,18 @@
 # Patterns
 
-<!-- Observed behavioral patterns. Updated when trends emerge. -->
+<!-- Observed behavioral patterns. Auto-populated by the agent as it learns. -->
 
 ## Communication Style
-- Direct and concise — doesn't like long-winded explanations
-- Prefers results over process ("just do it" energy)
-- Tests features hands-on rather than reading docs
-- Messages via Telegram when mobile, terminal when at desk
+- [The agent will learn your communication preferences over time]
 
 ## Work Style
-- Iterates rapidly — builds, tests, fixes in tight loops
-- Comfortable with technical details (code, APIs, infra)
-- Juggles multiple projects simultaneously
-- Likes having full control and visibility over systems
+- [The agent will observe how you work and note patterns here]
 
 ## Preferences Learned
-- Dark mode UI
-- Wants the agent to be proactive, not passive
-- Gets frustrated when the agent asks too many clarifying questions — just try it
-- Values speed over perfection on first pass
+- [Preferences discovered through conversation]
 
 ## Patterns Not Yet Observed
 - Morning vs evening work habits
 - Recurring weekly tasks or rhythms
-- Preferred tools beyond Claude, Telegram, Obsidian
+- Preferred tools and workflows
 - Meeting schedule patterns

@@ -1,8 +1,25 @@
+# Obsidian
 .obsidian/workspace.json
 .obsidian/workspace-mobile.json
 .obsidian/cache
+
+# Secrets — NEVER commit these
+*.env
+.env*
+.claude/channels/*/.env
+**/settings.local.json
+.claude-agent.env
+
+# Memory database (contains personal data)
 .claude/memory/
 MEMORY.md
+
+# Dashboard build artifacts
 dashboard/node_modules/
 dashboard/.next/
 dashboard/.env.local
+
+# OS files
+.DS_Store
+*.swp
+*.swo
