@@ -10,8 +10,9 @@
 **/settings.local.json
 .claude-agent.env
 
-# Memory database (contains personal data)
-.claude/memory/
+# Memory database (contains personal data) — share the script, not the data
+.claude/memory/*.db
+.claude/memory/*.db-journal
 MEMORY.md
 
 # Dashboard build artifacts
@@ -23,3 +24,4 @@ dashboard/.env.local
 .DS_Store
 *.swp
 *.swo
+.claude/worktrees/
